@@ -1,21 +1,39 @@
+# Byte-compiled files and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
-# Python virtual environments
-venv/
+# Packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Virtual environments
 .venv/
+venv/
 env/
 ENV/
-**/venv/
-**/.venv/
 
-# Python cache
-__pycache__/
-*.pyc
-.pytest_cache/
-
-# macOS
-.DS_Store
-
-# Secrets
+# Secrets and local settings
 .env
 .env.*
 !.env.example
+
+# Webcam snapshots and recordings made by main.py
+screenshots/
+*.mp4
+*.avi
+
+# Node modules for the docs/ build scripts
+node_modules/
+
+# Editors and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
