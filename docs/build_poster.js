@@ -602,7 +602,7 @@ function card(s, x, y, w, h, accentColor = null) {
         align: "right", valign: "middle", margin: 0,
     });
 
-    const out = "/home/claude/emotion-detection/docs/poster.pptx";
+    const out = require("path").join(__dirname, "poster.pptx");
     await pres.writeFile({ fileName: out });
     console.log("Poster written to:", out);
 })();

@@ -1047,7 +1047,7 @@ function addBackground(slide) {
     }
 
     // Write file
-    const out = "/home/claude/emotion-detection/docs/presentation.pptx";
+    const out = require("path").join(__dirname, "presentation.pptx");
     await pres.writeFile({ fileName: out });
     console.log("Presentation written to:", out);
 })();

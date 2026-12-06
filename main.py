@@ -16,7 +16,7 @@ Usage
 Keys while running
 ------------------
     q or ESC : quit
-    s        : save a screenshot (PNG) to ./screenshots/
+    s        : save a screenshot (PNG) to screenshots/ next to this file
     p        : pause / unpause
 """
 
@@ -26,10 +26,14 @@ import argparse
 import os
 import time
 from datetime import datetime
+from pathlib import Path
 
 import cv2
 
 from detector import EmotionDetector, EMOTION_COLORS, EMOTIONS
+
+# Snapshots go next to this file, whatever the current working directory is.
+SCREENSHOT_DIR = Path(__file__).resolve().parent / "screenshots"
 
 
 def parse_args() -> argparse.Namespace:
@@ -95,7 +99,7 @@ def main() -> int:
         fourcc = cv2.VideoWriter_fourcc(*"mp4v")
         writer = cv2.VideoWriter(args.save, fourcc, 20.0, (args.width, args.height))
 
-    os.makedirs("screenshots", exist_ok=True)
+    os.makedirs(SCREENSHOT_DIR, exist_ok=True)
 
     frame_count = 0
     last_detections = []
@@ -137,7 +141,7 @@ def main() -> int:
             break
         elif key == ord("s"):
             fname = os.path.join(
-                "screenshots",
+                SCREENSHOT_DIR,
                 f"snap_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png",
             )
             cv2.imwrite(fname, annotated)
